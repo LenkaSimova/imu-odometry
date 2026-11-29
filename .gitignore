@@ -1,1 +1,4 @@
 data-boots/
+results/
+.venv/
+__pycache__/
