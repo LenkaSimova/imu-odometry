@@ -6,26 +6,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from zupt import io
+from zupt.plots import AXES, COLORS, GRID, INK, MUTED, use_style
+from zupt.segments import ZOOM_START
 
 OUT = Path(__file__).resolve().parents[1] / "results" / "e01"
 
-AXES = ("x", "y", "z")
-COLORS = ("#2a78d6", "#eb6834", "#1baf7a")
-INK, MUTED, GRID = "#1f1f1e", "#6b6a66", "#e4e3df"
 
-plt.rcParams.update({
-    "axes.edgecolor": MUTED, "axes.labelcolor": INK, "xtick.color": MUTED, "ytick.color": MUTED,
-    "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6,
-    "axes.spines.top": False, "axes.spines.right": False,
-    "lines.linewidth": 0.7, "legend.frameon": False, "font.size": 9,
-})
-
-
-# a few strides of each motion type, for detector design
-ZOOMS = {
-    "chodba": [("walk", 20.0), ("in place", 86.0)],
-    "schody": [("stairs up", 20.0), ("slow walk", 120.0), ("stairs down", 220.0), ("run", 410.0)],
-}
 ZOOM_LEN = 4.0  # s
 
 
@@ -62,6 +48,7 @@ def plot_recording(rec: io.Recording, t0: float = 0.0, t1: float = np.inf, title
 
 
 def main() -> None:
+    use_style()
     OUT.mkdir(parents=True, exist_ok=True)
     for name in ("chodba", "schody"):
         for side in ("L", "P"):
@@ -73,7 +60,7 @@ def main() -> None:
             print(f"{path.relative_to(OUT.parents[1])}: {len(rec.t)} samples, "
                   f"{rec.t[-1]:.1f} s, {rec.gap.sum()} gaps")
 
-            for label, t0 in ZOOMS[name]:
+            for label, t0 in ZOOM_START[name].items():
                 fig = plot_recording(rec, t0, t0 + ZOOM_LEN, f" – {label}")
                 fig.savefig(OUT / f"{name}-{side}-{label.replace(' ', '-')}.png", dpi=130)
                 plt.close(fig)
