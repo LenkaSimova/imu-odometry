@@ -50,11 +50,3 @@ aplikace Phyphox).
         1. prostá integrace bez detekce klidu
         2. integrace s pravidelným resetem rychlosti v došlapu (ZUPT)
         3. integrace se ZUPT a průběžnou kompenzací gyroskopického biasu.
-
-TODO:
-
-- co je to časová a amplitudová hysterze
-- jak funguje tříosý akcelerometr a gyroskop - vztah k IMU??
-- jak nás omezuje implementace pro jednoduchý mikrokontrolér? co to znamená? ůže to být všechno v pythonu?
-- teoretické pochopení postupu
-- pochopení diagnostickýxhnkroků
